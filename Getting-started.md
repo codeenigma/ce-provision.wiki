@@ -39,6 +39,8 @@ sudo ./install.sh
 sudo ./install.sh --gitlab gitlab.example.com
 # Installation with GitLab CE using a LetsEncrypt SSL certificate (requires DNS to be set up in advance)
 sudo ./install.sh --letsencrypt --gitlab gitlab.example.com
+# Same as above, but with AWS CLI support
+sudo ./install.sh --letsencrypt --gitlab gitlab.example.com --aws
 ```
 
 # Configuring ce-provision
@@ -47,5 +49,11 @@ You can configure ce-provision by providing a Git repository with Ansible settin
 * How to build your first remote server using ce-provision
 * How to configure ce-provision to manage your AWS account(s)
 
+## Configuring the controller to build itself
+TODO
+
 ## Building your first server
-TODO 
+TODO
+
+## Configuring the controller to orchestrate AWS with Ansible
+TODO
