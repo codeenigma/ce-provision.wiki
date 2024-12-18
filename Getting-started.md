@@ -141,14 +141,13 @@ acme:
   become: true # use sudo
 ```
 
-5. Run ce-provision again the same way:
+5. Run ce-provision again but without `--python-interpreter` because Python has not yet been properly installed on the target:
 
 ```bash
 ./scripts/provision.sh \
   --repo none \
   --branch none \
   --playbook config/plays/local-webserver.yml \
-  --python-interpreter $HOME/ce-python/bin/python3
 ```
 
 This time, assuming your server is available and correctly configured, ce-provision will execute against that machine.
