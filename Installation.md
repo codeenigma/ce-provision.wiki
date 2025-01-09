@@ -1,7 +1,7 @@
-# Choose a controller
+## Choose a controller
 Firstly, decide where you want your Ansible ["control node"](https://docs.ansible.com/ansible/latest/network/getting_started/basic_concepts.html#control-node) to be - this could be anywhere, any server or computer, even your desktop machine or a container! This "control node" will be the machine that will carry out all of your Ansible orchestration against other "managed nodes" or "targets". So think carefully before deciding where your "control node" will be - it will need access to all the servers you expect it to manage, and access to the Internet if it needs to make calls to cloud provider APIs for service orchestration.
 
-## Steps for a cloud provider
+### Steps for a cloud provider
 The most common approach will be to place your controller at a cloud provider somewhere on the Internet. It could really be literally anybody, [here's a list of cloud providers on Wikipedia](https://en.wikipedia.org/wiki/Category:Cloud_computing_providers).
 
 1. Login to your cloud provider account and follow their instructions to create a new server with the latest Debian base image
@@ -13,7 +13,7 @@ The most common approach will be to place your controller at a cloud provider so
 
 [Other installation options here.](Other-installation-options)
 
-# Installing ce-provision
+## Installing ce-provision
 Once you have your Debian (latest) machine up and running and you've logged in, run the following command to download and execute our one-time install script for ce-provision - be sure to make `--hostname` and the `--gitlab` address match your DNS entries above:
 
 ```bash
