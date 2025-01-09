@@ -1,4 +1,4 @@
-[Home](/)
+[Home](home)
 
 ### Quick start
 * [Installation](Installation) ([Other installation options](Other-installation-options))
