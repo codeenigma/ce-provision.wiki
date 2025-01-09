@@ -17,7 +17,7 @@ The most common approach will be to place your controller at a cloud provider so
 Once you have your Debian (latest) machine up and running and you've logged in, run the following command to download and execute our one-time install script for ce-provision - be sure to make the `--gitlab` address match your GitLab DNS entry above:
 
 ```bash
-curl -LO https://raw.githubusercontent.com/codeenigma/ce-provision/2.x/install.sh && sudo /bin/sh install.sh --letsencrypt --gitlab gitlab.controller.acme.com
+curl -LO https://raw.githubusercontent.com/codeenigma/ce-provision/2.x/install.sh && sudo /bin/sh install.sh --hostname controller.acme.com --letsencrypt --gitlab gitlab.controller.acme.com
 ```
 
 This can also be used to update GitLab and ce-provision. You can find out more about the available options with `/bin/sh install.sh -h`. If you intend to take advantage of AWS integration, be sure to add the `--aws` option.
