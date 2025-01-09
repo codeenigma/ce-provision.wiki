@@ -78,6 +78,20 @@ ce_provision:
 
 Once you file looks like the above, click the `Commit changes` button under the editor and return to your server. You should already be in the right place, so just run this command to fetch your change: `git pull origin 2.x`
 
+## Other ce-provision-config files you must change
+@TODO - grep output:
+
+```
+hosts/group_vars/all/_aws_infra_name.yml:_infra_name: acme
+hosts/group_vars/all/aws_ec2_autoscale_cluster.yml:# Also change the Route 53 zone name, currently acme.com
+hosts/group_vars/all/aws_ec2_autoscale_cluster.yml:    zone: acme.com # Change me to your zone name or remove this block entirely
+hosts/group_vars/all/aws_elb.yml:# Do change the Route 53 zone name, currently acme.com
+hosts/group_vars/all/aws_elb.yml:    zone: acme.com # Change me to your zone name or remove this block entirely
+hosts/group_vars/all/openvpn_config.yml:    email: sysadm@acme.com
+hosts/group_vars/all/user_provision.yml:    - "{{ lookup('file', '{{ _ce_provision_data_dir }}/controller.acme.come/home/controller/.ssh/id_ed25519.pub') }}"
+```
+
+
 ## TODO - move this
 
 Your options are pretty limitless, so we will focus on two main areas:
