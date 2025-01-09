@@ -1,6 +1,6 @@
 You can configure ce-provision by providing a Git repository with Ansible settings, customised playbooks, default variables, extra plugins and so forth. By default ce-provision will take its initial config from [our example repo](https://github.com/codeenigma/ce-provision-config-example) which is also a good one to copy to get started.
 
-Assuming you followed our installation steps and you installed GitLab on your controller, this is how you fork our example repository into your own config repository, so you can take control of your own ce-provision-config.
+While you can store your configuration anywhere, this is a quick start guide so we will assume you have followed our installation steps and you are going to use the GitLab instance installed on your controller to house your ce-provision-config. This is how you fork our example repository into your own config repository, so you can take control of your own ce-provision-config.
 
 ## Create a blank repository on your GitLab instance
 1. Logged into your controller server via SSH or browser terminal, switch to the controller user: `sudo su -l controller`
