@@ -78,18 +78,43 @@ ce_provision:
 
 Once you file looks like the above, click the `Commit changes` button under the editor and return to your server. You should already be in the right place, so just run this command to fetch your change: `git pull origin 2.x`
 
-## Other ce-provision-config files you must change
-@TODO - grep output:
+## ce-provision-config files to check
+There are a number of example files in `hosts/group_vars/all` that should usually be updated before you continue. The easiest way to do this is to open the project in GitLab, click the `Edit` button and select `Web IDE`. This will open the GitLab IDE (editor) in a new window. You can browse to that folder in the IDE using the directory tree on the left.
 
-```
-hosts/group_vars/all/_aws_infra_name.yml:_infra_name: acme
-hosts/group_vars/all/aws_ec2_autoscale_cluster.yml:# Also change the Route 53 zone name, currently acme.com
-hosts/group_vars/all/aws_ec2_autoscale_cluster.yml:    zone: acme.com # Change me to your zone name or remove this block entirely
-hosts/group_vars/all/aws_elb.yml:# Do change the Route 53 zone name, currently acme.com
-hosts/group_vars/all/aws_elb.yml:    zone: acme.com # Change me to your zone name or remove this block entirely
-hosts/group_vars/all/openvpn_config.yml:    email: sysadm@acme.com
-hosts/group_vars/all/user_provision.yml:    - "{{ lookup('file', '{{ _ce_provision_data_dir }}/controller.acme.come/home/controller/.ssh/id_ed25519.pub') }}"
-```
+### AWS
+These files only impact AWS users.
+
+#### hosts/group_vars/all/_aws_infra_name.yml
+This only applies if you are using AWS. You can either delete this file completed and pass `_infra_name` as an extra variable to ce-provision at runtime, or set it to the name of your infra if your intention is to control a single infrastructure with your controller.
+
+#### hosts/group_vars/all/_aws_security_groups.yml
+As with firewall config below, there are a few of example custom rules that have the IP address set to `X.X.X.X`. They all need to receive proper IP addresses before being used (none are actively used out of the box).
+
+#### hosts/group_vars/all/_aws_sns.yml
+This only applies if you are using AWS services. You should set the email address(es) you would like service alert notifications to go to in the AWS SNS variables under `subscriptions` - an example is provided. You should also set `sns: true` to receive alerts as it is `false` by default.
+
+#### hosts/group_vars/all/aws_backup.yml
+This only applies if you are using AWS and wish to use the AWS Backup service. We set the off-site backup region to `eu-central-1` by default. If you want to back up to another region, change the `aws_backup.copy_vault.region` variable in this file. Delete the `copy_vault` dictionary entirely if you do not want off-site backups at all.
+
+### Debian packages
+These files should be checked by everybody.
+
+#### hosts/group_vars/all/clamav.yml
+To receive email reports of detected issues you should change the email addresses in this config.
+
+#### hosts/group_vars/all/firewall_config.yml
+There are a number of example rules that have the IP address set to `X.X.X.X`. They all need to receive proper IP addresses before being used (none are actively used out of the box).
+
+Most critically, you should edit the `ssh_restricted` firewall ruleset to restrict access to your servers over SSH. There is an example ruleset with the IP address set to `X.X.X.X` which will need to be a proper IP address before you can use this ruleset. Once you've done this, you should also edit the firewall rules in place in the `hosts/group_vars/_web/firewall_config.yml` file to use `ssh_restricted` instead of `ssh_open`.
+
+#### hosts/group_vars/all/openvpn_config.yml
+This only applies if you decide to run a VPN server using our OpenVPN role, if not you can simply delete this file. You should change the certificate details under `certs`, the `org`, `email`, etc.
+
+#### hosts/group_vars/all/rkhunter.yml
+To receive email reports of detected issues you should change the email addresses in this config.
+
+#### hosts/group_vars/all/user_provision.yml
+The `ssh_keys` variable will be a list of the controller's public keys to place on each target server. Usually there will be a single one and because the installer script sets the controller node up as `localhost` the path should be correct, however it may not always be the case. Verify the path in the `lookup()` filter in this file really points to an SSH public key, or other machine builds will fail.
 
 
 ## TODO - move this
