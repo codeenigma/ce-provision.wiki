@@ -96,6 +96,9 @@ This only applies if you are using AWS services. You should set the email addres
 #### hosts/group_vars/all/aws_backup.yml
 This only applies if you are using AWS and wish to use the AWS Backup service. We set the off-site backup region to `eu-central-1` by default. If you want to back up to another region, change the `aws_backup.copy_vault.region` variable in this file. Delete the `copy_vault` dictionary entirely if you do not want off-site backups at all.
 
+#### hosts/group_vars/all/nginx.yml
+If you want to ship NGINX logs to AWS CloudWatch, uncomment the log settings in this file.
+
 ### Debian packages
 These files should be checked by everybody.
 
