@@ -118,7 +118,7 @@ gitlab_runner:
 ```
 
 ## ce-provision-config files to check
-There are a number of example files in `hosts/group_vars/all` that should usually be updated before you continue. The easiest way to do this is to open the project in GitLab, click the `Edit` button and select `Web IDE`. This will open the GitLab IDE (editor) in a new window. You can browse to that folder in the IDE using the directory tree on the left.
+There are a number of example files in `hosts` that should usually be updated before you continue. The easiest way to do this is to open the project in GitLab, click the `Edit` button and select `Web IDE`. This will open the GitLab IDE (editor) in a new window. You can browse to that folder in the IDE using the directory tree on the left.
 
 ### hosts/hosts.yml
 You must add your controller server's fully qualified domain name (FQDN) where it says `controller.acme.com`.
