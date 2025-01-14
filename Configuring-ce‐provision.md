@@ -171,6 +171,7 @@ At this point you should be ready to build your controller server using ce-provi
 2. Click `New pipeline` in the top right
     * The defaults should be already set up for your controller, as long as you have carefully checked all the above files
 3. Enter the fully qualified domain name (FQDN), e.g. controller.acme.com, in the `RESOURCE` box and click `New pipeline` at the bottom
+    * For this kind of build, and if you're not using AWS anyway, `REGION` can be disregarded
 
 Your build will start and *should* succeed.
 
