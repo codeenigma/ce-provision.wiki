@@ -8,12 +8,15 @@ While you can store your configuration anywhere, this is a quick start guide so 
 3. In a web browser go to your GitLab installation, for example https://gitlab.controller.acme.com, and login with these details:
     * `root`
     * the password from `/tmp/passwordfile` (any problems, you can find `initial_root_password` in the file at `/etc/gitlab/gitlab.rb`)
+    * **Creating a user** - you might at this point want to create a user, click `Admin` at the bottom of the page, on the admin page click `New user` and create your new user with `Access level` set to `Administrator` - you can then logout as root and login as this user instead
 4. Click `Create a group` -> `Create group`
     * we recommend you name it `Core` and leave it private
 5. On the next page click `New project` -> `Create a blank project`
     * we recommend you name it `ce-provision-config`, leave it private and do not create a README
 
 At this point you should have a new repository at https://gitlab.controller.acme.com/core/ce-provision-config (obviously with your controller server URL, not our example one).
+
+
 
 ## Configure the controller user's key in GitLab
 1. Back in your server, grab the *public part* of your controller user's SSH key pair: `cat .ssh/id_ed25519.pub`
