@@ -1,4 +1,7 @@
-Once ce-provision is installed, you can begin using it in a simple way almost immediately. All of the ce-provision roles have their own documentation and ce-provision's scripts expect a normal Ansible playbook. To give you a sense of what you can do, we'll work through an example of installing NGINX and PHP on the controller server (i.e. localhost). Open a terminal again on your controller, then:
+Once ce-provision is installed, you can begin using it in a simple way almost immediately. All of the ce-provision roles have their own documentation and ce-provision's scripts expect a normal Ansible playbook.
+
+## Using ce-provision with a playbook from the command line
+To give you a sense of what you can do, we'll work through an example of installing NGINX and PHP on the controller server (i.e. localhost). Open a terminal again on your controller, then:
 
 1. Switch to the controller user with `sudo su -l controller` (if you used the `--user` flag on installation then obviously whatever user you chose)
 2. Move to the ce-provision directory with `cd ~/ce-provision`
@@ -40,7 +43,7 @@ Once ce-provision is installed, you can begin using it in a simple way almost im
 
 You should see Ansible execute your playbook and install these components on your controller server. At this point Ansible will use the role defaults, which you can find in the README files for each role or by looking at their individual `defaults/main.yml` file.
 
-## Providing alternative settings
+### Providing alternative settings
 
 In most cases you will not want all of the default variables. Some of them are just example data, and in some cases you may want different versions, more complexity, and so on. We pre-configure Ansible to merge any variables you provide in your playbook with the defaults of each role to provide a merged set of variables that will be applied. Here's a simple example:
 
@@ -73,19 +76,21 @@ In most cases you will not want all of the default variables. Some of them are j
         name: _exit
 ```
 
-## Running your playbook against another server
+### Running your playbook against another server
 
-In order for Ansible to be able to run a playbook against another server, it must be made aware of that server. This is handled via the file at `ce-provision/config/hosts/hosts.yml`. Let's say you have a server called example1.acme.com and you want to run your playbook against that. These are the steps:
+In order for Ansible to be able to run a playbook against another server, it must be made aware of that server. This is handled via the ce-provision file at `hosts/hosts.yml`. Let's say you have a server called example1.acme.com and you want to run your playbook against that. These are the steps:
 
 1. Ensure example1.acme.com (the target) is up and running and has a correct DNS entry the controller can use
 2. Ensure Python is installed on the target and the controller server has SSH access to the target and is a sudoer (helper scripts coming soon)
-3. On the controller, edit `ce-provision/config/hosts/hosts.yml` and add this:
+3. In your ce-provision-config repository (see previous page) or on the controller (**only** if you skipped setting up ce-provision-config properly!) edit `hosts/hosts.yml` and add this:
 
 ```yaml
 acme:
   hosts:
-    example.acme.com:
+    example1.acme.com:
 ```
+
+Note, [there is lots more information about managing inventories in Ansible here](https://docs.ansible.com/ansible/latest/inventory_guide/intro_inventory.html).
 
 4. Edit the first lines of your playbook to look like this:
 
@@ -105,3 +110,6 @@ acme:
 ```
 
 This time, assuming your server is available and correctly configured, ce-provision will execute against that machine.
+
+## Using ce-provision via your config repo and GitLab
+While it's useful to know how ce-provision works from the CLI, it's quite a lot nicer to use your config repo to manage your infrastructure. In principle you never need to actually use the server at all, you can do everything from GitLab, via a mix of GitLab CI, Ansible group vars and custom playbooks stored in your ce-provision-config repository.
