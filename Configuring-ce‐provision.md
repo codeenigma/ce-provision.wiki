@@ -118,20 +118,3 @@ To receive email reports of detected issues you should change the email addresse
 
 #### hosts/group_vars/all/user_provision.yml
 The `ssh_keys` variable will be a list of the controller's public keys to place on each target server. Usually there will be a single one and because the installer script sets the controller node up as `localhost` the path should be correct, however it may not always be the case. Verify the path in the `lookup()` filter in this file really points to an SSH public key, or other machine builds will fail.
-
-
-## TODO - move this
-
-Your options are pretty limitless, so we will focus on two main areas:
-
-* How to build your first remote server using ce-provision
-* How to configure ce-provision to manage your AWS account(s)
-
-## Configuring the controller to build itself
-TODO
-
-## Building your first server
-TODO
-
-## Configuring the controller to orchestrate AWS with Ansible
-TODO
