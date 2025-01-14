@@ -2,21 +2,53 @@ You can configure ce-provision by providing a Git repository with Ansible settin
 
 While you can store your configuration anywhere, this is a quick start guide so we will assume you have followed our installation steps and you are going to use the GitLab instance installed on your controller to house your ce-provision-config. This is how you fork our example repository into your own config repository, so you can take control of your own ce-provision-config.
 
-## Create a blank repository on your GitLab instance
+## Create a GitLab Runner
+Before our GitLab instance can build anything we need to create a Runner, which will run commands on our controller for us:
+
 1. Logged into your controller server via SSH or browser terminal, switch to the controller user: `sudo su -l controller`
 2. Fetch the GitLab root password from the temporary file where it was created: `cat /tmp/passwordfile`
 3. In a web browser go to your GitLab installation, for example https://gitlab.controller.acme.com, and login with these details:
     * `root`
     * the password from `/tmp/passwordfile` (any problems, you can find `initial_root_password` in the file at `/etc/gitlab/gitlab.rb`)
     * **Creating a user** - you might at this point want to create a user, click `Admin` at the bottom of the page, on the admin page click `New user` and create your new user with `Access level` set to `Administrator` - you can then logout as root and login as this user instead
-4. Click `Create a group` -> `Create group`
+4. Click the `Admin` button in the bottom left, then on the right-hand menu `CI/CD` -> `Runners`
+5. Click the `New instance runner` button in the top right
+6. On this page tick the `Run untagged jobs` box, write 'Default shell runner' in the `Runner description` box and click `Create runner`
+7. Leave `Operating systems` set to `Linux`, go back to your SSH session and follow the instructions underneath, you will be asked to provide:
+    * URL - this should be pre-filled, so just hit Enter
+    * name - enter 'Default shell runner' again and press Enter
+    * executor - type 'shell' and press Enter
+
+You should now see this message:
+
+```
+Runner registered successfully. Feel free to start it, but if it's running already the config should be automatically reloaded!
+ 
+Configuration (with the authentication token) was saved in "/etc/gitlab-runner/config.toml" 
+```
+
+At this point you can optionally save your runner into your Ansible code at `hosts/group_vars/_controller/gitlab_runner.yml` something like this:
+
+```yaml
+gitlab_runner:
+  username: "{{ ce_provision.username }}"
+  runner_workingdir: "/home/{{ ce_provision.username }}/build"
+  runners:
+    # Default built-in shell executor runner
+    - output_limit: 30000
+      name: "Default shell runner"
+      url: "https://gitlab.controller.acme.com"
+      token: "<VALUE IN YOUR CONFIG FILE ON THE SERVER>"
+      executor: "shell"
+```
+
+## Create a blank repository on your GitLab instance
+1. Click `Create a group` -> `Create group`
     * we recommend you name it `Core` and leave it private
-5. On the next page click `New project` -> `Create a blank project`
+2. On the next page click `New project` -> `Create a blank project`
     * we recommend you name it `ce-provision-config`, leave it private and do not create a README
 
 At this point you should have a new repository at https://gitlab.controller.acme.com/core/ce-provision-config (obviously with your controller server URL, not our example one).
-
-
 
 ## Configure the controller user's key in GitLab
 1. Back in your server, grab the *public part* of your controller user's SSH key pair: `cat .ssh/id_ed25519.pub`
