@@ -123,24 +123,6 @@ There are a number of example files in `hosts/group_vars/all` that should usuall
 ### hosts/hosts.yml
 You must add your controller server's fully qualified domain name where it says `controller.acme.com`.
 
-### AWS
-These files only impact AWS users.
-
-#### hosts/group_vars/all/_aws_infra_name.yml
-This only applies if you are using AWS. You can either delete this file completed and pass `_infra_name` as an extra variable to ce-provision at runtime, or set it to the name of your infra if your intention is to control a single infrastructure with your controller.
-
-#### hosts/group_vars/all/_aws_security_groups.yml
-As with firewall config below, there are a few of example custom rules that have the IP address set to `X.X.X.X`. They all need to receive proper IP addresses before being used (none are actively used out of the box).
-
-#### hosts/group_vars/all/_aws_sns.yml
-This only applies if you are using AWS services. You should set the email address(es) you would like service alert notifications to go to in the AWS SNS variables under `subscriptions` - an example is provided. You should also set `sns: true` to receive alerts as it is `false` by default.
-
-#### hosts/group_vars/all/aws_backup.yml
-This only applies if you are using AWS and wish to use the AWS Backup service. We set the off-site backup region to `eu-central-1` by default. If you want to back up to another region, change the `aws_backup.copy_vault.region` variable in this file. Delete the `copy_vault` dictionary entirely if you do not want off-site backups at all.
-
-#### hosts/group_vars/all/nginx.yml
-If you want to ship NGINX logs to AWS CloudWatch, uncomment the log settings in this file.
-
 ### Debian packages
 These files should be checked by everybody.
 
@@ -160,3 +142,34 @@ To receive email reports of detected issues you should change the email addresse
 
 #### hosts/group_vars/all/user_provision.yml
 The `ssh_keys` variable will be a list of the controller's public keys to place on each target server. Usually there will be a single one and because the installer script sets the controller node up as `localhost` the path should be correct, however it may not always be the case. Verify the path in the `lookup()` filter in this file really points to an SSH public key, or other machine builds will fail.
+
+### AWS
+These files only impact AWS users.
+
+#### hosts/group_vars/_controller/aws_credentials.yml
+If you have AWS CLI profiles ready to configure you can add them to this file [following the role documentation](https://codeenigma.github.io/ce-provision-docs/2.x/roles/aws/aws_credentials/).
+
+#### hosts/group_vars/all/_aws_infra_name.yml
+This only applies if you are using AWS. You can either delete this file completed and pass `_infra_name` as an extra variable to ce-provision at runtime, or set it to the name of your infra if your intention is to control a single infrastructure with your controller.
+
+#### hosts/group_vars/all/_aws_security_groups.yml
+As with firewall config below, there are a few of example custom rules that have the IP address set to `X.X.X.X`. They all need to receive proper IP addresses before being used (none are actively used out of the box).
+
+#### hosts/group_vars/all/_aws_sns.yml
+This only applies if you are using AWS services. You should set the email address(es) you would like service alert notifications to go to in the AWS SNS variables under `subscriptions` - an example is provided. You should also set `sns: true` to receive alerts as it is `false` by default.
+
+#### hosts/group_vars/all/aws_backup.yml
+This only applies if you are using AWS and wish to use the AWS Backup service. We set the off-site backup region to `eu-central-1` by default. If you want to back up to another region, change the `aws_backup.copy_vault.region` variable in this file. Delete the `copy_vault` dictionary entirely if you do not want off-site backups at all.
+
+#### hosts/group_vars/all/nginx.yml
+If you want to ship NGINX logs to AWS CloudWatch, uncomment the log settings in this file.
+
+## Build your server from GitLab
+At this point you should be ready to build your controller server using ce-provision in GitLab:
+
+1. In your repository, click `Build` -> `Pipelines` on the left-hand menu (there should already be some green 'lint' builds in there)
+2. Click `New pipeline` in the top right
+    * The defaults should be already set up for your controller, as long as you have carefully checked all the above files
+3. Enter the fully qualified domain name, e.g. controller.acme.com, in the `RESOURCE` box and click `New pipeline` at the bottom
+
+Your build will start and *should* succeed.
