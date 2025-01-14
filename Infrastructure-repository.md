@@ -1,6 +1,8 @@
 This section assumes you have read and followed the Quick Start pages.
 
-The way we usually manage "infrastructures", which are logically separate sets of servers and services with a cloud or hosting provider, is by keeping playbooks and variables unique to the elements of that infrastructure in its own Git repository, typically on the controller server.
+If you only have a single "infrastructure", for example you're just running ce-provision for your own company servers and there really aren't that many of them, [you can probably stick with basic usage and the ce-provision-config approach](Basic-usage#using-ce-provision-via-your-config-repo-and-gitlab).
+
+However, if you have logically separate sets of servers and services with one or more cloud or hosting providers, you may want to separate their configurations and playbooks out into separate repositories to make management easier. At Code Enigma we call these logical groupings "infrastructures" and we keep the playbooks and variables unique to the elements of each infrastructure in its own Git repository, typically on the controller server.
 
 ## Create an infra repo
 Firstly, we need to create the new repository on our GitLab server:
