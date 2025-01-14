@@ -121,7 +121,7 @@ gitlab_runner:
 There are a number of example files in `hosts/group_vars/all` that should usually be updated before you continue. The easiest way to do this is to open the project in GitLab, click the `Edit` button and select `Web IDE`. This will open the GitLab IDE (editor) in a new window. You can browse to that folder in the IDE using the directory tree on the left.
 
 ### hosts/hosts.yml
-You must add your controller server's fully qualified domain name where it says `controller.acme.com`.
+You must add your controller server's fully qualified domain name (FQDN) where it says `controller.acme.com`.
 
 ### Debian packages
 These files should be checked by everybody.
@@ -170,6 +170,11 @@ At this point you should be ready to build your controller server using ce-provi
 1. In your repository, click `Build` -> `Pipelines` on the left-hand menu (there should already be some green 'lint' builds in there)
 2. Click `New pipeline` in the top right
     * The defaults should be already set up for your controller, as long as you have carefully checked all the above files
-3. Enter the fully qualified domain name, e.g. controller.acme.com, in the `RESOURCE` box and click `New pipeline` at the bottom
+3. Enter the fully qualified domain name (FQDN), e.g. controller.acme.com, in the `RESOURCE` box and click `New pipeline` at the bottom
 
 Your build will start and *should* succeed.
+
+## Future changes
+From now on you can change your variables for all servers in the `hosts/group_vars/all` directory and your variables that will only affect this controller in `hosts/group_vars/_controller`. You can build your controller any time by putting the FQDN of the server into the `RESOURCE` box when you run a pipeline.
+
+Have a look at the [basic usage section](Basic-usage) to continue your journey.
