@@ -1,3 +1,5 @@
+This section assumes you have read and followed the Quick Start pages.
+
 The way we usually manage "infrastructures", which are logically separate sets of servers and services with a cloud or hosting provider, is by keeping playbooks and variables unique to the elements of that infrastructure in its own Git repository, typically on the controller server.
 
 ## Create an infra repo
