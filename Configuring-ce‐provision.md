@@ -28,9 +28,10 @@ Configuration (with the authentication token) was saved in "/etc/gitlab-runner/c
 ```
 
 ## Create a blank repository on your GitLab instance
-1. Click `Create a group` -> `Create group`
+1. Go back to the front of GitLab in your web browser by clicking on the logo in the top left
+2. Click `Create a group` -> `Create group`
     * we recommend you name it `Core` and leave it private
-2. On the next page click `New project` -> `Create a blank project`
+3. On the next page click `New project` -> `Create a blank project`
     * we recommend you name it `ce-provision-config`, leave it private and do not create a README
 
 At this point you should have a new repository at https://gitlab.controller.acme.com/core/ce-provision-config (obviously with your controller server URL, not our example one).
