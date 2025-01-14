@@ -27,21 +27,6 @@ Runner registered successfully. Feel free to start it, but if it's running alrea
 Configuration (with the authentication token) was saved in "/etc/gitlab-runner/config.toml" 
 ```
 
-At this point you can optionally save your runner into your Ansible code at `hosts/group_vars/_controller/gitlab_runner.yml` something like this:
-
-```yaml
-gitlab_runner:
-  username: "{{ ce_provision.username }}"
-  runner_workingdir: "/home/{{ ce_provision.username }}/build"
-  runners:
-    # Default built-in shell executor runner
-    - output_limit: 30000
-      name: "Default shell runner"
-      url: "https://gitlab.controller.acme.com"
-      token: "<VALUE IN YOUR CONFIG FILE ON THE SERVER>"
-      executor: "shell"
-```
-
 ## Create a blank repository on your GitLab instance
 1. Click `Create a group` -> `Create group`
     * we recommend you name it `Core` and leave it private
@@ -81,6 +66,8 @@ git push origin 2.x
 
 Returning to your repository in GitLab, e.g. https://gitlab.controller.acme.com/core/ce-provision-config, you will now see your own ce-provision-config repository, which you can now control and edit with the settings you need for ce-provision in your infra.
 
+Because we set up GitLab CI in the example repository for you, you should see YAML linting builds happening already in your repo under `Build` -> `Pipelines`.
+
 ## Configure your config to use itself
 In your repository browse to `hosts -> group_vars -> all` and click on the file `ce_provision.yml`. It will look something like this:
 
@@ -112,6 +99,22 @@ ce_provision:
 ```
 
 Once you file looks like the above, click the `Commit changes` button under the editor and return to your server. You should already be in the right place, so just run this command to fetch your change: `git pull origin 2.x`
+
+### Saving your runner in code
+At this point you can optionally save your runner into your Ansible code at `hosts/group_vars/_controller/gitlab_runner.yml` something like this:
+
+```yaml
+gitlab_runner:
+  username: "{{ ce_provision.username }}"
+  runner_workingdir: "/home/{{ ce_provision.username }}/build"
+  runners:
+    # Default built-in shell executor runner
+    - output_limit: 30000
+      name: "Default shell runner"
+      url: "https://gitlab.controller.acme.com"
+      token: "<VALUE IN YOUR CONFIG FILE ON THE SERVER>"
+      executor: "shell"
+```
 
 ## ce-provision-config files to check
 There are a number of example files in `hosts/group_vars/all` that should usually be updated before you continue. The easiest way to do this is to open the project in GitLab, click the `Edit` button and select `Web IDE`. This will open the GitLab IDE (editor) in a new window. You can browse to that folder in the IDE using the directory tree on the left.
