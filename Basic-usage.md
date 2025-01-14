@@ -113,3 +113,5 @@ This time, assuming your server is available and correctly configured, ce-provis
 
 ## Using ce-provision via your config repo and GitLab
 While it's useful to know how ce-provision works from the CLI, it's quite a lot nicer to use your config repo to manage your infrastructure. In principle you never need to actually use the server at all, you can do everything from GitLab, via a mix of GitLab CI, Ansible group vars and custom playbooks stored in your ce-provision-config repository.
+
+@TODO
