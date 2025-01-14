@@ -1,6 +1,6 @@
 The way we usually manage "infrastructures", which are logically separate sets of servers and services with a cloud or hosting provider, is by keeping playbooks and variables unique to the elements of that infrastructure in its own Git repository, typically on the controller server.
 
-# Create an infra repo
+## Create an infra repo
 Firstly, we need to create the new repository on our GitLab server:
 
 1. In a web browser go to your GitLab installation, for example https://gitlab.controller.acme.com/, and login - [instructions here, step 3](Configuring-ce‐provision#create-a-blank-repository-on-your-gitlab-instance)
