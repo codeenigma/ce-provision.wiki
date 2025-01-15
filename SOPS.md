@@ -110,3 +110,12 @@ If when running `sops _encrypted.sops.yml` file you might get the error `Failed 
 GPG_TTY=$(tty)
 export GPG_TTY
 ```
+
+If you see this output:
+
+```
+gpg: agent_genkey failed: Permission denied
+Key generation failed: Permission denied
+```
+
+You most likely need to do this: https://github.com/MISP/MISP/issues/2372#issuecomment-452786029
