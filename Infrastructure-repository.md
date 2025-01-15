@@ -41,8 +41,11 @@ find ./ -type f -exec sed -i -e 's/CIDR_BASE/10.0/g' {} \;
     * [Extensive help on using SSH keys with GitLab can be found here.](https://docs.gitlab.com/ee/user/ssh.html)
 6. On your project page, follow the `Push an existing folder` instructions on your project front page, but use the branch name `apply`
 
+## Set up your AWS user and credentials
+@TODO
 
-
+## Run a network build
+@TODO
 
 ## TODO - move this
 
