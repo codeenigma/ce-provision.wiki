@@ -6,5 +6,6 @@
 * [Basic usage](Basic-usage)
 
 ### Advanced
+* [SOPS](SOPS)
 * [Creating a complex infrastructure](Infrastructure-repository)
 * [Technical information](Technical)
