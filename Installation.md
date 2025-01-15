@@ -5,6 +5,7 @@ Firstly, decide where you want your Ansible ["control node"](https://docs.ansibl
 The most common approach will be to place your controller at a cloud provider somewhere on the Internet. It could really be literally anybody, [here's a list of cloud providers on Wikipedia](https://en.wikipedia.org/wiki/Category:Cloud_computing_providers).
 
 1. Login to your cloud provider account and follow their instructions to create a new server with the latest Debian base image
+    * **Important** - your server will need to have a static IP address, if you are using a service like AWS be sure to create and assign a static address
 2. Note the IP address of the new server and create two DNS entries with your DNS provider:
     * An `A` record pointing the hostname (e.g. `controller.acme.com`) to the IP address
     * (Optional) a `CNAME` record pointing a subdomain for GitLab (e.g. `gitlab.controller.acme.com`) to your `A` record
