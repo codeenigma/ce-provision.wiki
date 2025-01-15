@@ -103,7 +103,6 @@ gpg --delete-key 415BEDA28728018B7EA3B15E9AEE4AEA16CE8B83
 Be careful not to do so until you are sure it is no longer present in any of your `.sops.yaml` files and that all your encrypted files have been updated.
 
 ## Troubleshooting
-
 If when running `sops _encrypted.sops.yml` file you might get the error `Failed to get the data key required to decrypt the SOPS file.` Try setting this environment variable as you may have a gpg agent running which requires it:
 
 ```
@@ -111,6 +110,7 @@ GPG_TTY=$(tty)
 export GPG_TTY
 ```
 
+### Error generating a key
 If you see this output:
 
 ```
