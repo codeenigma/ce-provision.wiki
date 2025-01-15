@@ -45,7 +45,7 @@ find ./ -type f -exec sed -i -e 's/CIDR_BASE/10.0/g' {} \;
 @TODO
 
 ## Run a network build
-@TODO
+In your GitLab server and within the infra repository, go to `Build` -> `Pipelines` and click the `New pipeline` button in the top right. On the following form pick the `ENV` (environment) you want to build. Convention is to do `util` first, then `dev`, `stage` and `prod` in that order. To save on cost, do not build environments you do not need, even if you might need them later. Then set `TRIGGER_NETWORK_BUILD` to `yes` and click the `New pipeline` button at the bottom of the form. Your environment and networks should be automatically created.
 
 ## TODO - move this
 
