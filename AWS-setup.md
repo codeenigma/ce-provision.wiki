@@ -2,6 +2,15 @@ There is inevitably some manual set-up required for an AWS account.
 
 If you intend to use AWS, create a new account in the usual way. [See the AWS documentation for guidance.](https://aws.amazon.com/resources/create-account/)
 
+## Create an Elastic IP Address for your controller
+Because your first server will necessarily be manually created, you will need to create a static IP address. In the Search bar at the top type 'EC2', the first search item should be AWS EC2, click on it to go there. This will take you to the `EC2 Dashboard`. Then:
+
+1. Under `Network & Security` in the left-hand menu, click `Elastic IPs`
+2. Click `Allocate Elastic IP address` in the top right corner
+3. Click `Add new tag`, enter 'Name' in the `Key` box and enter the hyphenated FQDN of your controller in `Value`, e.g. 'controller-acme-com', then click the `Allocate` button
+
+If you have made your server, tick the box against your new Elastic IP address and under `Actions`, top right, select `Associate Elastic IP address`. On the next page choose your `Instance` and the only `Private IP address` available and click the `Associate` button. This is now the external IPv4 address of your server. (Note, you can do this later if your EC2 instance doesn't exist yet, but you should do it before your create your DNS entries.)
+
 ## Create an IAM user for the controller
 Once that is done, login with your account credentials (the 'root' credentials) and in the Search bar at the top type 'IAM'. The first search item should be AWS IAM, click on it to go there. This will take you to the `IAM Dashboard`. Then:
 
