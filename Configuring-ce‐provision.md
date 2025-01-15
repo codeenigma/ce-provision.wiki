@@ -158,6 +158,9 @@ As with firewall config below, there are a few of example custom rules that have
 #### hosts/group_vars/all/_aws_sns.yml
 This only applies if you are using AWS services. You should set the email address(es) you would like service alert notifications to go to in the AWS SNS variables under `subscriptions` - an example is provided. You should also set `sns: true` to receive alerts as it is `false` by default.
 
+#### hosts/group_vars/all/aws_acl.yml
+The default ACL protection for AWS Web Application Firewall (WAF) used with Application Load Balancers (ALBs) and CloudFront. You can optionally add rules for your infrastructure's protection to this file.
+
 #### hosts/group_vars/all/aws_backup.yml
 This only applies if you are using AWS and wish to use the AWS Backup service. We set the off-site backup region to `eu-central-1` by default. If you want to back up to another region, change the `aws_backup.copy_vault.region` variable in this file. Delete the `copy_vault` dictionary entirely if you do not want off-site backups at all.
 
