@@ -6,7 +6,7 @@
 * [Basic usage](Basic-usage)
 
 ### Advanced
+* [Creating a complex infrastructure on AWS](Infrastructure-repository)
 * [SOPS](SOPS)
 * [AWS setup](AWS-setup)
-* [Creating a complex infrastructure on AWS](Infrastructure-repository)
 * [Technical information](Technical)
