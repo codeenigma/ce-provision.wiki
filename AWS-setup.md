@@ -19,5 +19,3 @@ Now your IAM user exists and has full administrator privileges. Next we need to 
 3. Select `Command Line Interface (CLI)`, ignore the alternatives dialogue, check the confirmation box and click `Next`
 4. Enter a sensible description such as 'Ansible controller user' and click `Create access key`
 5. Copy down the access key and secret key in a safe place, **you will never see the secret key again** (there is a download option)
-
-## Add the AWS access key to your server
