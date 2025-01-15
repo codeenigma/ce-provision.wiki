@@ -7,5 +7,6 @@
 
 ### Advanced
 * [SOPS](SOPS)
-* [Creating a complex infrastructure](Infrastructure-repository)
+* [AWS setup](AWS-setup)
+* [Creating a complex infrastructure on AWS](Infrastructure-repository)
 * [Technical information](Technical)
