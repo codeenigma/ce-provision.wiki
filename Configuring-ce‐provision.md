@@ -141,7 +141,7 @@ This only applies if you decide to run a VPN server using our OpenVPN role, if n
 To receive email reports of detected issues you should change the email addresses in this config.
 
 #### hosts/group_vars/all/user_provision.yml
-The `ssh_keys` variable will be a list of the controller's public keys to place on each target server. Usually there will be a single one and because the installer script sets the controller node up as `localhost` the path should be correct, however it may not always be the case. Verify the path in the `lookup()` filter in this file really points to an SSH public key, or other machine builds will fail.
+The `ssh_keys` variable will be a list of the controller's public keys to place on each target server. Usually there will be a single one and because the installer script sets the controller node up as `localhost` the path should work fine, however once you have built the server again using a GitLab pipeline (see below) then a second path will be added with your FQDN within. So do verify the path in the `lookup()` filter in this file really points to the correct SSH public key and correct if necessary, or other machine builds will fail.
 
 ### AWS
 These files only impact AWS users.
