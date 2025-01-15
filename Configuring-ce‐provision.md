@@ -147,7 +147,7 @@ The `ssh_keys` variable will be a list of the controller's public keys to place 
 These files only impact AWS users.
 
 #### hosts/group_vars/_controller/aws_credentials.yml
-**Important** - consider setting up SOPS to encrypt secrets before proceeding with entering them into your repository. (Docs to follow.) If you have AWS CLI profiles ready to configure you can add them to this file [following the role documentation](https://codeenigma.github.io/ce-provision-docs/2.x/roles/aws/aws_credentials/).
+[**Important** - consider setting up SOPS to encrypt secrets](SOPS) before proceeding with entering them into your repository. If you have AWS CLI profiles ready to configure you can add them to this file [following the role documentation](https://codeenigma.github.io/ce-provision-docs/2.x/roles/aws/aws_credentials/).
 
 #### hosts/group_vars/all/_aws_infra_name.yml
 This only applies if you are using AWS. You can either delete this file completed and pass `_infra_name` as an extra variable to ce-provision at runtime, or set it to the name of your infra if your intention is to control a single infrastructure with your controller.
