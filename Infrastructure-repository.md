@@ -42,10 +42,69 @@ find ./ -type f -exec sed -i -e 's/CIDR_BASE/10.0/g' {} \;
 6. On your project page, follow the `Push an existing folder` instructions on your project front page, but use the branch name `apply`
 
 ## Set up your AWS user and credentials
-[Follow this guide to create an IAM user for your controller server.](AWS-setup)
-@TODO
+Ansible uses the Python library [boto3](https://pypi.org/project/boto3/) to manage connections to AWS accounts. In order for boto3 to have permissions to connect to your AWS account, we have to set up a profile. There is an Ansible role that will take care of this for you in our controller server set up process, it will write the `~/.aws/credentials` file that Ansible needs, however you need to create the variables required to allow it to do so.
+
+[Follow this guide to create an IAM user for your controller server.](AWS-setup) Once you have done that, you need to set up the `aws_credentials` role for your controller.
+[**We strongly recommend you do this using SOPS.**](SOPS)
+
+### Configuration with SOPS - recommended
+[Firstly, follow our guide to set up SOPS.](SOPS)
+
+Then, using your ce-provision-config repository, which you will need checked out on to your workstation:
+
+1. Open a local terminal and change directory to your repository location
+2. Create a SOPS variables file in the `_controller` host group: `sops hosts/group_vars/_controller/_encrypted.sops.yml`
+3. Place the access key details you saved [in the AWS guide](AWS-setup) into the resulting file, like so:
+
+```yaml
+_encrypted_aws_credentials_provision:
+    acme:
+        access_key_id: AKIAXXXXXXXXXXXXXXXX
+        secret_access_key: sOmeVeryloNgStriNgFrOm+aWS
+```
+
+If you have more than one AWS IAM user Ansible might need to use, you can add them one after the other in this file.
+
+4. Edit the provided `hosts/group_vars/_controller/aws_credentials.yml` file, it initially looks like this:
+
+```yaml
+---
+# Placeholder for boto credentials later
+# Docs: https://codeenigma.github.io/ce-provision-docs/2.x/roles/aws/aws_credentials/
+aws_credentials:
+  - user: controller
+    profiles: []
+```
+
+And you should add your AWS profile like this:
+
+```yaml
+---
+aws_credentials:
+  - user: controller
+    profiles:
+      - name: acme
+        access_key_id: "{{ _encrypted_aws_credentials_provision.acme.access_key_id }}"
+        secret_access_key: "{{ _encrypted_aws_credentials_provision.acme.secret_access_key }}"
+```
+
+5. Add, commit and push your changes to the config repo
+6. In GitLab [build your controller server again](Configuring-ce‐provision#build-your-server-from-gitlab)
+
+The `/home/controller/.aws/credentials` file should get created on the server. You can optionally verify by logging in over SSH, you should see something like this:
+
+```sh
+$ sudo cat /home/controller/.aws/credentials
+[acme]
+aws_access_key_id = AKIAXXXXXXXXXXXXXXXX
+aws_secret_access_key = sOmeVeryloNgStriNgFrOm+aWS
+```
+### Configuration without SOPS
+This looks much the same as configuration with SOPS, but you simply put your raw AWS access credentials directly into the `hosts/group_vars/_controller/aws_credentials.yml` file. This is clearly a terrible idea, as the credentials have full admin access, so anyone who copies them from your repository will *also* have full admin access.
 
 ## Run a network build
+Now your controller is rebuilt with your AWS credentials you can have it begin orchestrating your AWS infrastructure.
+
 In your GitLab server and within the infra repository, go to `Build` -> `Pipelines` and click the `New pipeline` button in the top right. On the following form pick the `ENV` (environment) you want to build. Convention is to do `util` first, then `dev`, `stage` and `prod` in that order. To save on cost, do not build environments you do not need, even if you might need them later. Then set `TRIGGER_NETWORK_BUILD` to `yes` and click the `New pipeline` button at the bottom of the form. Your environment and networks should be automatically created.
 
 ## TODO - move this
