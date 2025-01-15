@@ -42,6 +42,7 @@ find ./ -type f -exec sed -i -e 's/CIDR_BASE/10.0/g' {} \;
 6. On your project page, follow the `Push an existing folder` instructions on your project front page, but use the branch name `apply`
 
 ## Set up your AWS user and credentials
+[Follow this guide to create an IAM user for your controller server.](AWS-setup)
 @TODO
 
 ## Run a network build
@@ -54,11 +55,5 @@ Your options are pretty limitless, so we will focus on two main areas:
 * How to build your first remote server using ce-provision
 * How to configure ce-provision to manage your AWS account(s)
 
-## Configuring the controller to build itself
-TODO
-
 ## Building your first server
-TODO
-
-## Configuring the controller to orchestrate AWS with Ansible
 TODO
