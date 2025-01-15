@@ -107,12 +107,5 @@ Now your controller is rebuilt with your AWS credentials you can have it begin o
 
 In your GitLab server and within the infra repository, go to `Build` -> `Pipelines` and click the `New pipeline` button in the top right. On the following form pick the `ENV` (environment) you want to build. Convention is to do `util` first, then `dev`, `stage` and `prod` in that order. To save on cost, do not build environments you do not need, even if you might need them later. Then set `TRIGGER_NETWORK_BUILD` to `yes` and click the `New pipeline` button at the bottom of the form. Your environment and networks should be automatically created.
 
-## TODO - move this
-
-Your options are pretty limitless, so we will focus on two main areas:
-
-* How to build your first remote server using ce-provision
-* How to configure ce-provision to manage your AWS account(s)
-
-## Building your first server
+## Building your first AWS EC2 instance (server)
 TODO
