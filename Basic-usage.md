@@ -3,54 +3,23 @@ Once ce-provision is installed, you can begin using it in a simple way almost im
 ## Creating a new target server
 We're assuming for the purposes of this quick start guide that you are using a cloud services provider and that when you create a new server you will be asked to provide a public SSH key to access that server via a pre-determined user (for example, with the Debian image at AWS the user is 'admin' and the key to use can be selected from the console). If that is not the case, you will need to manually login following your hosting provider's instructions and add the controller user's public SSH key to a privileged account with SSH access. If you're using such a hosting set-up, you probably know how to do this anyway! Otherwise:
 
-@TODO - steps incomplete
-
 1. Ensure the public SSH key of your controller user on your controller server, created during installation and usually found at `/home/controller/.ssh/id_ed25519.pub`, is handy and/or uploaded to and available in your cloud services console
 2. Create a new server and select/paste your controller's public SSH key (instructions will vary from provider to provider)
-3. Now on your controller server as the controller user, copy the playbook at `/home/controller/ce-provision/plays/aws_ec2_standalone/ami.yml` to somewhere you want to keep your server playbooks on the controller, for example:
+3. Now login to your controller server as the controller user, like so, where your new server's IP address is `1.2.3.4`:
 
 ```sh
 ssh controller.acme.com
 sudo su -l controller
-mkdir -p /home/controller/playbooks/new-server
-cp /home/controller/ce-provision/plays/aws_ec2_standalone/ami.yml /home/controller/playbooks/new-server/provision.yml
+cd /home/controller/ce-provision && \
+  ./scripts/provision.sh --workspace /home/controller/ce-provision \
+  --repo none --branch none \
+  --playbook /home/controller/ce-provision/plays/launcher/configure.yml \
+  --ansible-extra-vars "_provision_host=1.2.3.4"
 ```
 
-4. Edit your new playbook, removing the contents of `vars` and adding new ones for the user we intend to provision, for example:
+Change the value of `1.2.3.4` on the last line to match your IP address or hostname.
 
-```yaml
----
-- hosts: default
-  become: true
-
-  vars:
-    # @TODO - check needed basic variables
-    # _init:
-    user_provision:
-      username: controller
-      utility_username: controller
-      utility_host: localhost
-      groups:
-        - bypass2fa
-      ssh_keys:
-        - "{{ lookup('file', '{{ _ce_provision_data_dir }}/localhost/home/controller/.ssh/id_ed25519.pub') }}"
-
-  tasks:
-    - ansible.builtin.import_role:
-        name: _init
-    - ansible.builtin.import_role:
-        name: debian/user_provision
-    - ansible.builtin.import_role:
-        name: _exit
-```
-
-5. Now on your controller server as the controller user, run a command like this to provision your controller user properly on the new server, where `1.2.3.4` is the IP address if your server - note the comma, it's important:
-
-```sh
-/home/controller/ce-python/bin/ansible -i 1.2.3.4, /home/controller/playbooks/new-server/provision.yml
-```
-
-This will install the controller user on the target host. Once this is done, you just need to add it to `hosts/hosts.yml` in your ce-provision-config repository and you can orchestrate its configuration with ce-provision.
+This will add the server to `hosts.yml` in your config repository and install Ansible dependencies and the controller user on the target host. Once this is done you can orchestrate its configuration with ce-provision.
 
 ## Using ce-provision with a playbook from the command line
 To give you a sense of what you can do, we'll work through an example of installing NGINX and PHP on the controller server (i.e. localhost). Open a terminal again on your controller, then:
