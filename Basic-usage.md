@@ -24,11 +24,10 @@ This will add the server to `hosts.yml` in your config repository and install An
 ## Using ce-provision with a playbook from the command line
 To give you a sense of what you can do, we'll work through an example of installing NGINX and PHP on the controller server (i.e. localhost). Open a terminal again on your controller, then:
 
-1. Switch to the controller user with `sudo su -l controller` (if you used the `--user` flag on installation then obviously whatever user you chose)
+1. Switch to the controller user, if you haven't already, with `sudo su -l controller` (if you used the `--user` flag on installation then obviously whatever user you chose)
 2. Move to the ce-provision directory with `cd ~/ce-provision`
-3. Make a directory for your playbooks in your config directory with `mkdir config/plays`
-4. With your favourite text editor, open a new playbook file, e.g. `vim config/plays/local-webserver.yml`
-5. Copy the following into the file:
+3. With your favourite text editor, open a new playbook file, e.g. `vim config/plays/local-webserver.yml`
+4. Copy the following into the file:
 
 ```yaml
 ---
@@ -52,7 +51,7 @@ To give you a sense of what you can do, we'll work through an example of install
         name: _exit # we always finish with the _exit role because it does some important clean-up tasks
 ```
 
-6. Run ce-provision with:
+5. Run ce-provision with:
 
 ```bash
 ./scripts/provision.sh \
