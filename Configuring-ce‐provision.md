@@ -14,7 +14,7 @@ Before our GitLab instance can build anything we need to create a Runner, which 
 4. Click the `Admin` button in the bottom left, then on the right-hand menu `CI/CD` -> `Runners`
 5. Click the `New instance runner` button in the top right
 6. On this page tick the `Run untagged jobs` box, write 'Default shell runner' in the `Runner description` box and click `Create runner`
-7. Leave `Operating systems` set to `Linux`, go back to your SSH session and follow the instructions underneath, you will be asked to provide:
+7. Leave `Operating systems` set to `Linux`, go back to your SSH session and follow the instructions at the bottom of the page in the GitLab web interface, you will be asked to provide:
     * URL - this should be pre-filled, so just hit Enter
     * name - enter 'Default shell runner' again and press Enter
     * executor - type 'shell' and press Enter
@@ -26,6 +26,8 @@ Runner registered successfully. Feel free to start it, but if it's running alrea
  
 Configuration (with the authentication token) was saved in "/etc/gitlab-runner/config.toml" 
 ```
+
+8. Back on your server in the SSH terminal, restart GitLab Runner: `sudo service gitlab-runner restart`
 
 ## Create a blank repository on your GitLab instance
 1. Go back to the front of GitLab in your web browser by clicking on the logo in the top left
