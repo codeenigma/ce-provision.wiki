@@ -11,7 +11,8 @@ We're assuming for the purposes of this quick start guide that you are using a c
 ssh controller.acme.com
 sudo su -l controller
 cd /home/controller/ce-provision && \
-  ./scripts/provision.sh --workspace /home/controller/ce-provision \
+  ./scripts/provision.sh \
+  --workspace /home/controller/ce-provision \
   --repo none --branch none \
   --playbook plays/launcher/configure.yml \
   --ansible-extra-vars "_provision_host=1.2.3.4"
@@ -22,16 +23,16 @@ Change the value of `1.2.3.4` on the last line to match your IP address or hostn
 This will add the server to `hosts.yml` in your config repository and install Ansible dependencies and the controller user on the target host. Once this is done you can orchestrate its configuration with ce-provision.
 
 ## Using ce-provision with a playbook from the command line
-To give you a sense of what you can do, we'll work through an example of installing NGINX and PHP on the controller server (i.e. localhost). Open a terminal again on your controller, then:
+To give you a sense of what you can do, we'll work through an example of installing NGINX and PHP on the new target server (in our example the server with the IP address `1.2.3.4`). Open a terminal again on your controller, then:
 
 1. Switch to the controller user, if you haven't already, with `sudo su -l controller` (if you used the `--user` flag on installation then obviously whatever user you chose)
 2. Move to the ce-provision directory with `cd ~/ce-provision`
-3. With your favourite text editor, open a new playbook file, e.g. `vim config/plays/local-webserver.yml`
+3. With your favourite text editor, open a new playbook file, e.g. `vim config/plays/1-2-3-4.yml` (obviously naming convention is up to you)
 4. Copy the following into the file:
 
 ```yaml
 ---
-- hosts: localhost # run locally
+- hosts: 1.2.3.4 # run on our server at 1.2.3.4 - change to your IP address or hostname
   become: true # use sudo
 
   tasks:
@@ -55,13 +56,16 @@ To give you a sense of what you can do, we'll work through an example of install
 
 ```bash
 ./scripts/provision.sh \
+  --workspace /home/controller/ce-provision \
   --repo none \
   --branch none \
-  --playbook config/plays/local-webserver.yml \
+  --playbook config/plays/1-2-3-4.yml \
   --python-interpreter $HOME/ce-python/bin/python3
 ```
 
-You should see Ansible execute your playbook and install these components on your controller server. At this point Ansible will use the role defaults, which you can find in the README files for each role or by looking at their individual `defaults/main.yml` file.
+You should see Ansible execute your playbook and install these components on your new target server. At this point Ansible will use the role defaults, which you can find in the README files for each role or by looking at their individual `defaults/main.yml` file [or by reading our documentation website](https://codeenigma.github.io/ce-provision-docs/2.x/).
+
+Note, ce-provision's bash script assumes the playbook is in the workspace directory. If your playbook is not on the path specified in `--workspace` then you will need to provide the full path under `--playbook` and the `--absolute-playbook-path` flag to tell the script to use it.
 
 ### Providing alternative settings
 
@@ -71,7 +75,7 @@ In most cases you will not want all of the default variables. Some of them are j
 
 ```yaml
 ---
-- hosts: localhost # run locally
+- hosts: 1.2.3.4 # run on our server at 1.2.3.4 - change to your IP address or hostname
   become: true # use sudo
 
   vars: # we can override any ce-provision defaults we like
@@ -95,41 +99,6 @@ In most cases you will not want all of the default variables. Some of them are j
     - ansible.builtin.import_role:
         name: _exit
 ```
-
-### Running your playbook against another server
-
-In order for Ansible to be able to run a playbook against another server, it must be made aware of that server. This is handled via the ce-provision file at `hosts/hosts.yml`. Let's say you have a server called example1.acme.com and you want to run your playbook against that. These are the steps:
-
-1. Ensure example1.acme.com (the target) is up and running and has a correct DNS entry the controller can use
-2. Ensure Python is installed on the target and the controller server has SSH access to the target and is a sudoer (helper scripts coming soon)
-3. In your ce-provision-config repository (see previous page) or on the controller (**only** if you skipped setting up ce-provision-config properly!) edit `hosts/hosts.yml` and add this:
-
-```yaml
-acme:
-  hosts:
-    example1.acme.com:
-```
-
-Note, [there is lots more information about managing inventories in Ansible here](https://docs.ansible.com/ansible/latest/inventory_guide/intro_inventory.html).
-
-4. Edit the first lines of your playbook to look like this:
-
-```yaml
----
-- hosts: example1.acme.com # run via SSH on example1.acme.com
-  become: true # use sudo
-```
-
-5. Run ce-provision again but without `--python-interpreter` because Python has not yet been properly installed on the target:
-
-```bash
-./scripts/provision.sh \
-  --repo none \
-  --branch none \
-  --playbook config/plays/local-webserver.yml \
-```
-
-This time, assuming your server is available and correctly configured, ce-provision will execute against that machine.
 
 ## Using ce-provision via your config repo and GitLab
 While it's useful to know how ce-provision works from the CLI, it's quite a lot nicer to use your config repo to manage your infrastructure. In principle you never need to actually use the server at all, you can do everything from GitLab, via a mix of GitLab CI, Ansible group vars and custom playbooks stored in your ce-provision-config repository.
