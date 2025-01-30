@@ -13,7 +13,7 @@ sudo su -l controller
 cd /home/controller/ce-provision && \
   ./scripts/provision.sh --workspace /home/controller/ce-provision \
   --repo none --branch none \
-  --playbook /home/controller/ce-provision/plays/launcher/configure.yml \
+  --playbook plays/launcher/configure.yml \
   --ansible-extra-vars "_provision_host=1.2.3.4"
 ```
 
