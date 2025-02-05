@@ -9,8 +9,9 @@ The most common approach will be to place your controller at a cloud provider so
 2. Note the IP address of the new server and create two DNS entries with your DNS provider:
     * An `A` record pointing the hostname (e.g. `controller.acme.com`) to the IP address
     * (Optional) a `CNAME` record pointing a subdomain for GitLab (e.g. `gitlab.controller.acme.com`) to your `A` record
-3. Wait for your DNS records to propagate (become live - you can use [a DNS checker](https://www.whatsmydns.net/))
-4. Once your DNS records are live and your server has provisioned, login to the server via SSH or a browser-based terminal to continue
+3. If your cloud provider operates a firewall (such as Security Groups in AWS) ensure ports 22, 80 and 443 are open for SSH and LetsEncrypt respectively
+4. Wait for your DNS records to propagate (become live - you can use [a DNS checker](https://www.whatsmydns.net/))
+5. Once your DNS records are live and your server has provisioned, login to the server via SSH or a browser-based terminal to continue
 
 [Other installation options here.](Other-installation-options)
 
