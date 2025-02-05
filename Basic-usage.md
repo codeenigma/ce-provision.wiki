@@ -15,12 +15,13 @@ cd /home/controller/ce-provision && \
   --workspace /home/controller/ce-provision \
   --repo none --branch none \
   --playbook plays/launcher/configure.yml \
-  --ansible-extra-vars "_provision_host=1.2.3.4"
+  --ansible-extra-vars "_provision_host=1.2.3.4 _target_username=admin" \
+  --force
 ```
 
-Change the value of `1.2.3.4` on the last line to match your IP address or hostname.
+Change the value of `1.2.3.4` on the last line to match your IP address or hostname. Change the value of `admin` to whatever the Linux username is installed by default with your SSH public key attached. This may vary, see your provider's documentation for details.
 
-This will add the server to `hosts.yml` in your config repository and install Ansible dependencies and the controller user on the target host. Once this is done you can orchestrate its configuration with ce-provision.
+This will add the server to `hosts` in your config repository and install Ansible dependencies and the controller user on the target host. Once this is done you can orchestrate its configuration with ce-provision.
 
 ## Using ce-provision with a playbook from the command line
 To give you a sense of what you can do, we'll work through an example of installing NGINX and PHP on the new target server (in our example the server with the IP address `1.2.3.4`). Open a terminal again on your controller, then:
