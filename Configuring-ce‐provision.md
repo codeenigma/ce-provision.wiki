@@ -59,10 +59,8 @@ At this point you should have a new repository at https://gitlab.controller.acme
 3. Execute the following commands to sort out your Git repository configuration:
 
 ```sh
-# move the example repo out of the way
-git remote rename origin example
-# add a new remote for our new repo - use your URL from step 1!
-git remote add origin git@gitlab.controller.acme.com:core/ce-provision-config.git
+# update the default origin remote for our new repo - use your URL from step 1!
+git remote set-url origin git@gitlab.controller.acme.com:core/ce-provision-config.git
 # push our changes - you will need to confirm the connection by typing 'yes'
 git push origin 2.x
 ```
