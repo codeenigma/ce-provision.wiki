@@ -120,8 +120,8 @@ gitlab_runner:
 ## ce-provision-config files to check
 There are a number of example files in `hosts` that should usually be updated before you continue. The easiest way to do this is to open the project in GitLab, click the `Edit` button and select `Web IDE`. This will open the GitLab IDE (editor) in a new window. You can browse to that folder in the IDE using the directory tree on the left.
 
-### hosts/hosts.yml
-You must add your controller server's fully qualified domain name (FQDN) where it says `controller.acme.com`.
+### hosts/hosts
+You can add your controller server's fully qualified domain name (FQDN) under `[controller]` if you wish, though this isn't strictly necessary as it is `localhost` anyway.
 
 ### Debian packages
 These files should be checked by everybody.
@@ -170,15 +170,15 @@ If you want to ship NGINX logs to AWS CloudWatch, uncomment the log settings in 
 ## Build your server from GitLab
 At this point you should be ready to build your controller server using ce-provision in GitLab:
 
-1. In your repository, click `Build` -> `Pipelines` on the left-hand menu (there should already be some green 'lint' builds in there)
+1. In your repository, click `Build` -> `Pipelines` on the left-hand menu (there may already be some green 'lint' builds in there)
 2. Click `New pipeline` in the top right
     * The defaults should be already set up for your controller, as long as you have carefully checked all the above files
-3. Enter the fully qualified domain name (FQDN), e.g. controller.acme.com, in the `RESOURCE` box and click `New pipeline` at the bottom
+3. Enter `localhost` in the `RESOURCE` box and click `New pipeline` at the bottom
     * For this kind of build, and if you're not using AWS anyway, `REGION` can be disregarded
 
 Your build will start and *should* succeed.
 
 ## Future changes
-From now on you can change your variables for all servers in the `hosts/group_vars/all` directory and your variables that will only affect this controller in `hosts/group_vars/_controller`. You can build your controller any time by putting the FQDN of the server into the `RESOURCE` box when you run a pipeline.
+From now on you can change your variables for all servers in the `hosts/group_vars/all` directory and your variables that will only affect this controller in `hosts/group_vars/_controller`. You can build your controller any time by putting `localhost` into the `RESOURCE` box when you run a pipeline.
 
 Have a look at the [basic usage section](Basic-usage) to continue your journey.
